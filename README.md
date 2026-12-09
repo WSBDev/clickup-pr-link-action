@@ -124,7 +124,7 @@ Calls to ClickUp and GitHub are retried twice on a rate limit, a server error or
 
 The action collects every candidate ID, then asks ClickUp which one is a real task. The first one ClickUp knows is used. Candidates are tried in this order:
 
-1. **Branch name.** Any segment of 8-9 lowercase letters and digits that has at least one letter and one digit:
+1. **Branch name.** Any segment of 8-11 lowercase letters and digits that has at least one letter and one digit:
    - `86bap82xd/fix-auth`
    - `feature/86bap82xd-fix-auth`
    - `CU-86bap82xd_fix-auth_jane-doe`

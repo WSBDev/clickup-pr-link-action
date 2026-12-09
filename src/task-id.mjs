@@ -1,7 +1,7 @@
 // @ts-check
 
-/** one clickup task id: 8-9 lowercase alphanumerics */
-const ID = '[a-z0-9]{8,9}';
+/** one clickup task id: 8-11 lowercase alphanumerics (older ids are 8-9, newer ones 11) */
+const ID = '[a-z0-9]{8,11}';
 
 /** a whole token that is exactly one id long */
 const ID_ONLY = new RegExp(`^${ID}$`);
@@ -19,7 +19,7 @@ const MAX_CANDIDATES = 5;
  * checks that a token has the shape of a clickup task id.
  *
  * @param {string} token - candidate text with no surrounding delimiters
- * @returns {boolean} true for 8-9 lowercase alphanumerics holding at least one letter and one digit
+ * @returns {boolean} true for 8-11 lowercase alphanumerics holding at least one letter and one digit
  * @remarks requiring both a letter and a digit keeps plain words ("portfolio") and dates ("20261006")
  * from being mistaken for ids.
  * @example
