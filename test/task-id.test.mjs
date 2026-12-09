@@ -10,6 +10,9 @@ const branchCases = [
   ['feature/abc12345x-add-login', ['abc12345x']],
   ['CU-abc12345x_Auto-generated-naming_Jane-doe', ['abc12345x']],
   ['fix/abc1234x/login', ['abc1234x']],
+  // newer clickup ids are 11 characters
+  ['1k5ct92wtpq/eleven-char-ids', ['1k5ct92wtpq']],
+  ['feature/1k5ct92wtpq-add-login', ['1k5ct92wtpq']],
   ['feature/checkout-page-pagination', []],
   ['feature/portfolio-page-redesign', []],
   // a bare run of digits in a branch is far more often a date than a task
@@ -30,6 +33,8 @@ for (const [branch, expected] of branchCases) {
 const titleCases = [
   ['#abc12345x Add login page', ['abc12345x']],
   ['CU-abc12345x Add login page', ['abc12345x']],
+  ['#1k5ct92wtpq Add login page', ['1k5ct92wtpq']],
+  ['CU-1k5ct92wtpq Add login page', ['1k5ct92wtpq']],
   ['cu-abc12345x lower-case prefix', ['abc12345x']],
   ['Add login page (#abc12345x)', ['abc12345x']],
   // written out on purpose, so an id made only of digits is taken at its word
@@ -37,7 +42,7 @@ const titleCases = [
   // an 8-digit hex colour has the same form; it is offered and clickup turns it down
   ['Change accent to #1a2b3c4d', ['1a2b3c4d']],
   ['Fixes #123', []],
-  ['#abc12345xy one character too long', []],
+  ['#abc12345xyz1 one character too long', []],
   ['Add login page', []],
   ['', []],
 ];
@@ -71,14 +76,16 @@ test('missing fields give no candidates', () => {
   assert.deepEqual(listTaskIdCandidates({ branch: undefined, title: undefined }), []);
 });
 
-test('id shape needs 8-9 lowercase alphanumerics with a letter and a digit', () => {
+test('id shape needs 8-11 lowercase alphanumerics with a letter and a digit', () => {
   assert.equal(isTaskIdShape('abc12345x'), true);
   assert.equal(isTaskIdShape('abc1234x'), true);
   assert.equal(isTaskIdShape('portfolio'), false);
   assert.equal(isTaskIdShape('20261006'), false);
   assert.equal(isTaskIdShape('ABC12345X'), false);
   assert.equal(isTaskIdShape('abc1234'), false);
-  assert.equal(isTaskIdShape('abc12345xy'), false);
+  assert.equal(isTaskIdShape('abc12345xy'), true);
+  assert.equal(isTaskIdShape('1k5ct92wtpq'), true);
+  assert.equal(isTaskIdShape('1k5ct92wtpqz'), false);
   assert.equal(isTaskIdShape('abc1;rm2x'), false);
 });
 
